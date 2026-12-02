@@ -5,7 +5,7 @@ import string
 import uuid
 from datetime import datetime, timedelta
 
-from jose import jwt, JWTError
+import jwt
 from passlib.context import CryptContext
 from app.config import settings
 
@@ -64,7 +64,7 @@ def hash_token_identifier(identifier: str) -> str:
 def decode_token(token: str) -> dict:
     try:
         return jwt.decode(token, settings.SECRET_KEY, algorithms=[ALGORITHM])
-    except (JWTError, TypeError, ValueError):
+    except (jwt.PyJWTError, TypeError, ValueError):
         return {}
 
 
